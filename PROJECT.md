@@ -87,6 +87,7 @@ RAÏ NOIR is a single-file browser arcade game (a side-scrolling beat 'em up) th
 **Known bugs / polish**
 - Heavy media: unlockDecks loads yalla.mp3 into both decks, unlockAudio primes every tape video on the first tap, and kick() bypasses MBLOB for rainoir.
 - `assets/video/bloopers.mp4` is missing, so the reel is skipped.
+- FR: menus, Sound Room and many combat shouts still show English (story lines done 12-22).
 - AR missing for: Rumi Cairo lines (3), bullet-time hellIntro line, FINALE · PART 2/3, THE LIFT — GOING UP.
 - SHAYTAN size now equals Aldi's; maybe bigger? A dark bar under "x3" seen once at reveal (unconfirmed).
 - PR #5 lines need FR/AR. Draft from tata 01/02 (Oran darija, not reviewed) is in the 2026-10-21 session scratchpad as pr5_i18n_v2.json; Hamza reviews before it goes in. Check: "جوج" should be "زوج", "UNC K7" = "عمي K7"?
@@ -153,3 +154,4 @@ RAÏ NOIR is a single-file browser arcade game (a side-scrolling beat 'em up) th
 - Oct 23: songs play whole. No outro seek on stage clear, no "pull up" skips; a song that runs out during play starts again from the top (Oran: Zizou loops, Offline is gone). Finale: the dream's trap song (helm7ram) carries into HELL.EXE, Poète maudit takes over at the third wave, the SHAYTAN turn sits on Poète's real drop (1:23 into the track), then Adieu (piano) for Jannah, the ending film and the credits. Oran: the crowd loves him first (selfies, camera flashes); the A.I. allegations come in the last two waves.
 - 11-10: reviewed Lennart's work since Oct 22; smoke 104/104; PR #10 merged to main.
 - 11-10 (2): ran the game headless on main: title, stage1, stage2 render, no console errors, no failed requests. Still needs real-phone playtest.
+- 12-22: branch `claude/afwerking-v85`: smoke test logs on to PC 7 (stage3 had been red since v81, the game itself was fine); 66 FR story lines added (DRAFT, needs a native read); drive HIT counter no longer under the K7 counter; the bullet-dodge tip in HELL.EXE goes before Khalil's text. Smoke 104/104. Not tested on a real phone.
