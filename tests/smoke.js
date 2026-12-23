@@ -28,6 +28,8 @@ const STAGES = ['stage1','stage2','stage3','stage7','stage4','stage6','stage8','
     // every level: walk right, clear waves, must reach STAGE CLEAR
     for (const st of STAGES) {
       const r = await run(st => { __rr.newRun(0); __rr.G.story = true; __rr.go(__rr.SC[st]); __rr.step(60, 30); __rr.skipSkits(); __rr.setState('play');
+        // Cyber Cairo (v81+): no waves until the player has logged on to PC 7, so walk there, punch, and answer the chat
+        if (st === 'stage3') { { const pc = __rr.ents.find(e => e.npc === 'pc'); __rr.player.x = pc.x; __rr.player.y = pc.y + 10; } for (let i = 0; i < 400 && (!__rr.G.amor || __rr.stageState !== 'play'); i++) { __rr.press('a'); __rr.step(20, 20); } }
         let n = 0; for (; n < 340 && __rr.stageState !== 'clear' && __rr.scene === __rr.SC[st]; n++) { __rr.held = { right: true }; __rr.killAll(); __rr.step(30, 30); if (__rr.player && __rr.player.dead) { __rr.player.dead = false; __rr.player.hp = 100; } }
         __rr.held = { right: false }; const cleared = __rr.stageState === 'clear' || __rr.scene !== __rr.SC[st]; __rr.step(600, 60);
         return { cleared, steps: n * 30, scene: Object.keys(__rr.SC).find(k => __rr.SC[k] === __rr.scene) }; }, st);
